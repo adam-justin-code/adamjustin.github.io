@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adam Justin | SysAdmin &amp; Cyber Security</title>
+<meta name="description" content="Adam Justin – správa systémů a sítí, kybernetická bezpečnost. CompTIA Security+, Cisco. Ústí nad Labem.">
+<meta name="theme-color" content="#06080b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2306080b'/><text x='4' y='22' font-family='monospace' font-weight='700' font-size='16' fill='%233cff8f'>&gt;_</text></svg>">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+  @font-face{font-family:"Fira Sans";src:url(fonts/FiraSans-Regular.woff) format("woff");font-weight:400;font-display:swap}
+  @font-face{font-family:"Fira Sans";src:url(fonts/FiraSans-Medium.woff) format("woff");font-weight:500;font-display:swap}
+  @font-face{font-family:"Fira Sans";src:url(fonts/FiraSans-SemiBold.woff) format("woff");font-weight:600;font-display:swap}
+
+  :root{
+    --bg:#06080b; --bg2:#090d12; --panel:#0c1117; --panel2:#0f151d;
+    --line:#19222d; --line2:#253140;
+    --txt:#d6dfe8; --mut:#7b8898; --dim:#4b5767;
+    --g:#3cff8f; --g2:#1fa85c; --gtint:rgba(60,255,143,.08);
+    --c:#2ee6ff; --r:#ff3d5a; --a:#ffb547;
+    --mono:ui-monospace,"Cascadia Code","JetBrains Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+    --sans:"Fira Sans",system-ui,"Segoe UI",sans-serif;
+    --max:1200px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--txt);font-family:var(--sans);font-size:16.5px;line-height:1.65;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:linear-gradient(rgba(60,255,143,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(60,255,143,.04) 1px,transparent 1px);
+    background-size:46px 46px;-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 25%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 0%,#000 25%,transparent 70%)}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.22;background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px)}
+  a{color:var(--g);text-decoration:none}
+  ::selection{background:var(--g);color:#03120a}
+  :focus-visible{outline:2px solid var(--g);outline-offset:3px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px;position:relative;z-index:1}
+  .mono{font-family:var(--mono)}
+  .hero .wrap>*,.who>*,.logs>*,.lab>*,.contact>*,.cases>*{min-width:0}
+  .g{color:var(--g)} .c{color:var(--c)} .r{color:var(--r)} .a{color:var(--a)} .m{color:var(--mut)}
+
+  /* ---------- reveal ---------- */
+  .js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .js .rv.in{opacity:1;transform:none}
+
+  /* ---------- tlačítka ---------- */
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:4px;font-family:var(--mono);font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border:1px solid var(--line2);background:transparent;color:var(--txt);transition:all .18s}
+  .btn:hover{border-color:var(--g);color:var(--g)}
+  .btn.pri{background:var(--g);border-color:var(--g);color:#03120a;box-shadow:0 0 0 0 rgba(60,255,143,.0),0 10px 30px -10px rgba(60,255,143,.55)}
+  .btn.pri:hover{background:#6dffab;color:#03120a;box-shadow:0 0 24px rgba(60,255,143,.45)}
+  .btn.sq{padding:0;width:50px;justify-content:center}
+  .btn.sq svg{width:19px;height:19px}
+  .btn.red{border-color:rgba(255,61,90,.55);color:var(--r)}
+  .btn.red:hover{background:rgba(255,61,90,.1);border-color:var(--r)}
+
+  /* ---------- hlavička ---------- */
+  .top{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(6,8,11,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:20px}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--txt);font-family:var(--mono);font-weight:800;letter-spacing:.06em;font-size:1rem;white-space:nowrap}
+  .brand b{color:var(--g)}
+  .brand small{font-size:.62rem;letter-spacing:.18em;color:var(--mut);border:1px solid var(--line2);padding:2px 6px;border-radius:3px;font-weight:600}
+  .nav{display:flex;gap:22px}
+  .nav a{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);display:flex;flex-direction:column;line-height:1.25;transition:color .15s}
+  .nav a i{font-style:normal;font-size:.6rem;color:var(--dim)}
+  .nav a:hover,.nav a.on{color:var(--g)}
+  .status{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;color:var(--g);border:1px solid rgba(60,255,143,.3);padding:6px 10px;border-radius:3px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--g);box-shadow:0 0 8px var(--g);animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  .ico{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:4px;color:var(--mut);transition:all .15s}
+  .ico:hover{color:var(--g);border-color:var(--g)}
+  .ico svg{width:17px;height:17px}
+  .facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .facts li{font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;color:var(--txt);background:rgba(60,255,143,.06);border:1px solid rgba(60,255,143,.22);padding:6px 10px;border-radius:3px}
+  .facts li b{color:var(--g)}
+  .demo{color:var(--a);border:1px solid rgba(255,181,71,.4);padding:1px 6px;border-radius:3px;margin-left:6px}
+  .lang{display:flex;border:1px solid var(--line2);border-radius:4px;overflow:hidden}
+  .lang button{font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.08em;padding:9px 9px;background:transparent;border:0;color:var(--mut);cursor:pointer;transition:all .15s}
+  .lang button + button{border-left:1px solid var(--line2)}
+  .lang button:hover{color:var(--txt)}
+  .lang button.on{background:var(--g);color:#03120a}
+  @media (max-width:1240px){.status{display:none}}
+  .menu{display:none;background:none;border:1px solid var(--line2);border-radius:4px;padding:7px 9px;color:var(--txt);cursor:pointer}
+  .scanbar{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--g),var(--c));box-shadow:0 0 10px var(--g)}
+  @media (max-width:1140px){
+    .nav{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;gap:0;background:rgba(6,8,11,.97);border-bottom:1px solid var(--line)}
+    .nav.open{display:flex}
+    .nav a{flex-direction:row;gap:12px;padding:15px 28px;border-top:1px solid var(--line)}
+    .menu{display:block}
+  }
+  @media (max-width:520px){.status{display:none}.brand small{display:none}.top .ico{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 70px}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;width:100%}
+  @media (max-width:980px){.hero .wrap{grid-template-columns:1fr}.hero{min-height:auto}}
+  .tag{font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.28em;color:var(--r);text-transform:uppercase;display:flex;align-items:center;gap:12px}
+  .tag::before{content:"";width:30px;height:3px;background:var(--r);box-shadow:0 0 10px var(--r)}
+  h1{font-family:var(--sans);font-weight:600;text-transform:uppercase;font-size:clamp(3.3rem,8.4vw,6.6rem);line-height:.9;letter-spacing:-.01em;margin-top:22px}
+  h1 .sur{display:block;color:var(--g);text-shadow:0 0 28px rgba(60,255,143,.35);position:relative}
+  .glitch::before,.glitch::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden;opacity:0}
+  .glitch::before{color:var(--r);animation:gl1 7s infinite steps(1)}
+  .glitch::after{color:var(--c);animation:gl2 7s infinite steps(1)}
+  @keyframes gl1{0%,93%,100%{opacity:0;transform:none;clip-path:none}94%{opacity:.85;transform:translate(-4px,1px);clip-path:inset(10% 0 55% 0)}96%{opacity:.85;transform:translate(3px,-2px);clip-path:inset(60% 0 8% 0)}}
+  @keyframes gl2{0%,93%,100%{opacity:0;transform:none;clip-path:none}95%{opacity:.8;transform:translate(4px,0);clip-path:inset(35% 0 30% 0)}97%{opacity:.8;transform:translate(-3px,2px);clip-path:inset(5% 0 75% 0)}}
+  .role{font-family:var(--mono);font-weight:700;color:var(--c);font-size:clamp(1.15rem,2.3vw,1.65rem);margin-top:20px;min-height:1.5em}
+  .cur{display:inline-block;animation:blink 1s steps(1) infinite;color:var(--g)}
+  @keyframes blink{50%{opacity:0}}
+  .hero p.lead{color:var(--mut);font-size:1.08rem;max-width:52ch;margin-top:16px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+
+  /* SOC panel */
+  .panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:10px;position:relative}
+  .soc{padding:18px;box-shadow:0 40px 80px -40px rgba(0,0,0,.9),0 0 0 1px rgba(60,255,143,.04)}
+  .soc .hd{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;color:var(--mut);margin-bottom:14px}
+  .leds{display:flex;gap:5px}
+  .leds i{width:9px;height:9px;border-radius:2px;background:#16212b}
+  .leds i.on{background:var(--g);box-shadow:0 0 6px var(--g)}
+  .leds i.hot{background:var(--a);box-shadow:0 0 6px var(--a)}
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tile{background:#080c11;border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-family:var(--mono);transition:border-color .3s,background .3s}
+  .tile small{display:block;font-size:.6rem;letter-spacing:.18em;color:var(--mut)}
+  .tile b{display:block;font-size:1.55rem;line-height:1.25;margin-top:4px;font-weight:800;color:var(--txt)}
+  .tile b.g{color:var(--g)}
+  @media (max-width:520px){.tile b{font-size:1.15rem}.soc .hd{flex-wrap:wrap;gap:8px}}
+  .tile.alert{border-color:rgba(255,61,90,.6);background:rgba(255,61,90,.07)}
+  .tile.alert b{color:var(--r)}
+  .meters{display:grid;gap:8px;margin-top:14px;font-family:var(--mono);font-size:.68rem;color:var(--mut);letter-spacing:.1em}
+  .meter{display:grid;grid-template-columns:38px 1fr 40px;align-items:center;gap:10px}
+  .bar{height:6px;background:#121a23;border-radius:3px;overflow:hidden}
+  .bar span{display:block;height:100%;width:30%;background:var(--g);transition:width .8s ease}
+  .meter:nth-child(2) .bar span{background:var(--c)}
+  .meter:nth-child(3) .bar span{background:var(--a)}
+  .meter em{font-style:normal;text-align:right;color:var(--txt)}
+  .stream{margin-top:14px;background:#05080b;border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-family:var(--mono);font-size:.7rem;line-height:1.75;height:150px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+  .stream div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mut);animation:inln .3s ease}
+  @keyframes inln{from{opacity:0;transform:translateY(6px)}}
+  .stream .w{color:var(--r)} .stream .ok{color:var(--g)} .stream .i{color:var(--c)}
+  .soc .ft{display:flex;justify-content:space-between;margin-top:12px;font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;color:var(--mut)}
+  .soc .ft b{color:var(--txt);font-weight:700}
+  .hint{text-align:center;font-family:var(--mono);font-size:.64rem;letter-spacing:.2em;color:var(--dim);margin-top:16px}
+  .hint b{color:var(--g)}
+
+  /* ---------- sekce ---------- */
+  .sec{padding:110px 0;position:relative}
+  .sec.alt{background:linear-gradient(180deg,rgba(9,13,18,0),var(--bg2) 15%,var(--bg2) 85%,rgba(9,13,18,0))}
+  .sh{font-family:var(--mono);font-weight:800;text-transform:uppercase;font-size:clamp(1.5rem,3.2vw,2.3rem);letter-spacing:.04em;line-height:1.15}
+  .sh::before{content:"/ ";color:var(--r)}
+  .sh-sub{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:var(--dim);margin-top:10px;text-transform:uppercase}
+  .shead{margin-bottom:52px}
+  .shead.center{text-align:center}
+  .shead.center .line{margin:18px auto 0}
+  .line{width:64px;height:3px;background:var(--g);margin-top:18px;box-shadow:0 0 12px rgba(60,255,143,.5)}
+
+  /* whoami */
+  .who{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
+  @media (max-width:900px){.who{grid-template-columns:1fr}}
+  .who .txt p{color:#b7c2ce;max-width:62ch}
+  .who .txt p + p{margin-top:16px}
+  .who .txt .quote{border-left:3px solid var(--g);padding-left:18px;color:var(--txt);font-size:1.12rem}
+  .card{padding:22px;font-family:var(--mono);font-size:.82rem;overflow:hidden}
+  .card .ch{display:flex;justify-content:space-between;color:var(--mut);font-size:.66rem;letter-spacing:.18em;padding-bottom:14px;border-bottom:1px dashed var(--line2);margin-bottom:6px}
+  .card .ch b{color:var(--g);font-weight:700}
+  .card dl{display:grid;grid-template-columns:auto 1fr;gap:0 18px}
+  .card dt{color:var(--mut);padding:9px 0;border-bottom:1px solid var(--line);font-size:.7rem;letter-spacing:.12em}
+  .card dd{padding:9px 0;border-bottom:1px solid var(--line);color:var(--txt);font-weight:600;text-align:right}
+  .card .code{height:34px;margin-top:18px;background:repeating-linear-gradient(90deg,var(--txt) 0 2px,transparent 2px 4px,var(--txt) 4px 5px,transparent 5px 9px,var(--txt) 9px 12px,transparent 12px 14px);opacity:.55}
+  .card .codet{display:flex;justify-content:space-between;color:var(--dim);font-size:.62rem;letter-spacing:.2em;margin-top:6px}
+
+  /* log / kariéra */
+  .logs{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:start}
+  @media (max-width:960px){.logs{grid-template-columns:1fr}}
+  .entry{padding:24px 26px;margin-bottom:18px;transition:border-color .2s,transform .2s}
+  .entry:hover{border-color:var(--line2);transform:translateX(4px)}
+  .entry .meta{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;color:var(--mut)}
+  .lvl{padding:3px 8px;border-radius:3px;font-weight:700}
+  .lvl.run{background:var(--gtint);color:var(--g);border:1px solid rgba(60,255,143,.3)}
+  .lvl.done{background:rgba(123,136,152,.1);color:var(--mut);border:1px solid var(--line2)}
+  .lvl.edu{background:rgba(46,230,255,.08);color:var(--c);border:1px solid rgba(46,230,255,.3)}
+  .entry h3{font-size:1.25rem;font-weight:600;margin-top:12px;line-height:1.3}
+  .entry .org{color:var(--c);font-family:var(--mono);font-size:.82rem;margin-top:2px}
+  .entry ul{list-style:none;margin-top:14px}
+  .entry li{color:#aeb9c5;padding-left:22px;position:relative;margin-top:6px;font-size:.97rem}
+  .entry li::before{content:">";position:absolute;left:0;color:var(--g);font-family:var(--mono);font-weight:700}
+  .side h4{font-family:var(--mono);font-size:.74rem;letter-spacing:.2em;color:var(--mut);margin:0 0 14px;font-weight:700}
+  .side .panel{padding:8px 22px;margin-bottom:26px}
+  .cert{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .cert:last-child{border-bottom:0}
+  .cert b{display:block;font-weight:600}
+  .cert span{font-size:.86rem;color:var(--mut)}
+  .cert em{font-style:normal;font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;color:var(--g);border:1px solid rgba(60,255,143,.3);padding:3px 7px;border-radius:3px;white-space:nowrap}
+  .cert em.gold{color:var(--a);border-color:rgba(255,181,71,.35)}
+
+  /* htop skills */
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .tabs button{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border-radius:3px;border:1px solid var(--line2);background:transparent;color:var(--mut);cursor:pointer;transition:all .15s}
+  .tabs button:hover{color:var(--txt)}
+  .tabs button.on{background:var(--g);color:#03120a;border-color:var(--g);font-weight:700}
+  .htop{font-family:var(--mono);font-size:.84rem;overflow:hidden}
+  .htop .sum{padding:14px 20px;border-bottom:1px solid var(--line);color:var(--mut);font-size:.74rem;display:flex;flex-wrap:wrap;gap:6px 26px}
+  .htop .sum b{color:var(--c)}
+  .htop table{width:100%;border-collapse:collapse}
+  .htop th{text-align:left;font-size:.66rem;letter-spacing:.14em;color:#03120a;background:var(--g);padding:7px 14px;font-weight:700}
+  .htop td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+  .htop tr{transition:background .15s}
+  .htop tbody tr:hover{background:rgba(60,255,143,.04)}
+  .htop td.pid{color:var(--dim);width:70px}
+  .htop td.nm b{font-weight:700;color:var(--txt)}
+  .htop td.nm small{display:block;color:var(--mut);font-size:.72rem}
+  .htop td.gr{color:var(--c);font-size:.72rem;letter-spacing:.1em;width:120px}
+  .htop td.ld{width:34%}
+  .ldb{display:grid;grid-template-columns:1fr 46px;gap:12px;align-items:center}
+  .ldb .bar{height:8px}
+  .ldb .bar span{width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+  .ldb em{font-style:normal;text-align:right;color:var(--txt)}
+  .st{font-size:.68rem;letter-spacing:.12em;font-weight:700}
+  .st.run{color:var(--g)} .st.learn{color:var(--a)}
+  .htop .leg{padding:14px 20px;color:var(--mut);font-size:.72rem;display:flex;flex-wrap:wrap;gap:6px 24px;border-top:1px solid var(--line)}
+  @media (max-width:720px){.htop td.gr,.htop th.gr,.htop td.pid,.htop th.pid{display:none}.htop td.ld{width:42%}}
+
+  /* projekty */
+  .cases{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media (max-width:860px){.cases{grid-template-columns:1fr}}
+  .case{padding:28px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s,box-shadow .2s;overflow:hidden}
+  .case::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--g),transparent);opacity:0;transition:opacity .2s}
+  .case:hover{border-color:var(--line2);transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+  .case:hover::after{opacity:1}
+  .case .meta{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;color:var(--mut)}
+  .case .meta b{color:var(--r);font-weight:700}
+  .case h3{font-family:var(--mono);font-size:1.45rem;font-weight:800;letter-spacing:.03em;margin-top:14px}
+  .case p{color:#aeb9c5;margin-top:12px;flex:1}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .chips span{font-family:var(--mono);font-size:.7rem;color:var(--c);background:rgba(46,230,255,.06);border:1px solid rgba(46,230,255,.2);padding:4px 9px;border-radius:3px}
+  .case .role{font-size:.72rem;margin-top:16px;min-height:0;color:var(--mut);letter-spacing:.12em}
+  .case .role b{color:var(--g)}
+
+  /* lab: terminál + firewall */
+  .lab{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:stretch}
+  @media (max-width:960px){.lab{grid-template-columns:1fr}}
+  .term{display:flex;flex-direction:column;overflow:hidden;min-height:470px}
+  .tbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.7rem;color:var(--mut);letter-spacing:.08em}
+  .tbar i{width:11px;height:11px;border-radius:50%;background:#2a3542}
+  .tbar i:nth-child(1){background:#ff5f57}.tbar i:nth-child(2){background:#febc2e}.tbar i:nth-child(3){background:#28c840}
+  .tbar span{margin-left:8px}
+  .tbody{flex:1;padding:16px 18px;font-family:var(--mono);font-size:.84rem;line-height:1.6;overflow-y:auto;max-height:470px;cursor:text;background:#04070a}
+  .tbody pre{font-family:inherit;white-space:pre-wrap;word-break:break-word;color:#c2ccd6}
+  .tbody .pr{color:var(--g)} .tbody .pr b{color:var(--c);font-weight:400}
+  .inrow{display:flex;gap:8px;align-items:center}
+  .inrow input,.inrow input:focus{flex:1;background:transparent;border:0;outline:0;box-shadow:none;padding:0;border-radius:0;color:var(--txt);font:inherit;caret-color:var(--g);min-width:0}
+  .quick{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px;border-top:1px solid var(--line)}
+  .quick button{font-family:var(--mono);font-size:.68rem;padding:5px 9px;border-radius:3px;border:1px solid var(--line2);background:transparent;color:var(--mut);cursor:pointer}
+  .quick button:hover{color:var(--g);border-color:var(--g)}
+
+  .fw{padding:18px;display:flex;flex-direction:column}
+  .fw .hd{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;color:var(--mut)}
+  .threat{margin-top:14px;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;color:var(--mut)}
+  .threat .bar{height:8px;margin-top:8px}
+  .threat .bar span{width:12%;background:var(--g);transition:width .5s,background .5s}
+  .threat b{color:var(--g)}
+  .threat.high b{color:var(--r)}
+  .threat.high .bar span{background:var(--r);box-shadow:0 0 12px var(--r)}
+  .cnt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  .cnt div{background:#080c11;border:1px solid var(--line);border-radius:6px;padding:10px;font-family:var(--mono)}
+  .cnt small{display:block;font-size:.56rem;letter-spacing:.14em;color:var(--mut)}
+  .cnt b{font-size:1.2rem;font-weight:800}
+  .fwlist{margin-top:14px;flex:1;background:#05080b;border:1px solid var(--line);border-radius:6px;font-family:var(--mono);font-size:.68rem;overflow:hidden;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;padding:6px 0}
+  .fwlist div{display:grid;grid-template-columns:62px 1fr 52px 70px;gap:8px;padding:4px 12px;color:var(--mut);animation:inln .3s ease}
+  .fwlist div b{font-weight:700;color:var(--r)}
+  .fwlist div.mit{grid-template-columns:1fr;color:var(--g)}
+  .fw .btn{margin-top:14px;justify-content:center}
+  .fw .note{font-family:var(--mono);font-size:.6rem;color:var(--dim);margin-top:10px;letter-spacing:.06em}
+
+  /* služby = nmap */
+  .nmap{font-family:var(--mono);font-size:.86rem;overflow:hidden}
+  .nmap .cmd{padding:16px 22px;border-bottom:1px solid var(--line);color:var(--mut)}
+  .nmap .cmd b{color:var(--g);font-weight:400}
+  .nmap table{width:100%;border-collapse:collapse}
+  .nmap th{text-align:left;color:var(--mut);font-size:.68rem;letter-spacing:.16em;padding:12px 22px;border-bottom:1px solid var(--line);font-weight:700}
+  .nmap td{padding:16px 22px;border-bottom:1px solid var(--line);vertical-align:top}
+  .nmap td:nth-child(1){color:var(--c);white-space:nowrap;width:110px}
+  .nmap td:nth-child(2){color:var(--g);width:80px}
+  .nmap td:nth-child(3){color:var(--txt);font-weight:700;white-space:nowrap;width:200px}
+  .nmap td:nth-child(4){color:#aeb9c5;font-family:var(--sans);font-size:.97rem}
+  .nmap tbody tr:hover{background:rgba(60,255,143,.04)}
+  .nmap .done{padding:16px 22px;color:var(--mut);font-size:.78rem;line-height:1.8}
+  .nmap .done b{color:var(--txt);font-weight:700}
+  @media (max-width:760px){
+    .nmap thead{display:none}
+    .nmap tr{display:grid;grid-template-columns:auto auto 1fr;gap:4px 14px;padding:16px 20px;border-bottom:1px solid var(--line)}
+    .nmap td{padding:0;border:0;width:auto!important}
+    .nmap td:nth-child(4){grid-column:1/-1;margin-top:6px}
+  }
+
+  /* kontakt */
+  .contact{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:start}
+  @media (max-width:900px){.contact{grid-template-columns:1fr}}
+  .ssh{font-family:var(--mono);font-size:clamp(1.05rem,2.2vw,1.4rem);color:var(--g);margin-top:4px}
+  .ssh .m{color:var(--mut)}
+  .clist{list-style:none;margin-top:28px;font-family:var(--mono)}
+  .clist li{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+  .clist li span{color:var(--mut);font-size:.7rem;letter-spacing:.16em;padding-top:3px}
+  .clist a{color:var(--txt)} .clist a:hover{color:var(--g)}
+  .bigphone{display:inline-block;font-family:var(--mono);font-weight:800;font-size:clamp(1.8rem,3.6vw,2.5rem);color:var(--txt);margin-top:26px;letter-spacing:.02em}
+  .bigphone:hover{color:var(--g)}
+  form{padding:26px;display:grid;gap:16px}
+  form .fh{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;color:var(--mut);padding-bottom:12px;border-bottom:1px dashed var(--line2)}
+  .f2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:560px){.f2{grid-template-columns:1fr}form{padding:20px}}
+  label{display:grid;gap:7px;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+  input,select,textarea{font-family:var(--mono);font-size:.9rem;letter-spacing:0;text-transform:none;color:var(--txt);background:#05080b;border:1px solid var(--line2);border-radius:4px;padding:12px 13px;width:100%}
+  input:focus,select:focus,textarea:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 3px rgba(60,255,143,.12)}
+  textarea{min-height:130px;resize:vertical}
+  .consent{display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:.8rem;line-height:1.5}
+  .consent input{width:16px;height:16px;margin-top:2px;flex:none;accent-color:var(--g)}
+  form .btn{justify-self:start}
+
+  footer.site{border-top:1px solid var(--line);padding:34px 0;font-family:var(--mono);font-size:.74rem;color:var(--mut);position:relative;z-index:1}
+  footer.site .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+  footer.site b{color:var(--txt)}
+  .totop{position:fixed;right:22px;bottom:22px;z-index:40;width:44px;height:44px;border-radius:6px;border:1px solid var(--line2);background:rgba(12,17,23,.9);color:var(--txt);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s,border-color .2s;font-family:var(--mono)}
+  .totop.show{opacity:1;pointer-events:auto}
+  .totop:hover{border-color:var(--g);color:var(--g)}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .js .rv{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><span class="g">&gt;_</span> ADAM <b>JUSTIN</b> <small>SYSADMIN</small></a>
+    <nav class="nav" id="nav">
+      <a href="#whoami"><i>01</i>whoami</a>
+      <a href="#log" data-i18n="n2"><i>02</i>kariéra.log</a>
+      <a href="#stack"><i>03</i>stack</a>
+      <a href="#projekty" data-i18n="n4"><i>04</i>projekty</a>
+      <a href="#lab" data-i18n="n5"><i>05</i>terminál</a>
+      <a href="#sluzby" data-i18n="n6"><i>06</i>oblasti</a>
+      <a href="#kontakt" data-i18n="n7"><i>07</i>kontakt</a>
+    </nav>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a class="ico" href="https://www.linkedin.com/in/adam-justin-7a2428299" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a><a class="ico" href="https://github.com/adam-justin-code" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      <div class="lang" id="lang" role="group" aria-label="Language"><button data-l="cs">CS</button><button data-l="en">EN</button><button data-l="de">DE</button></div>
+      <span class="status"><span class="dot"></span>ONLINE</span>
+      <button class="menu" id="menu" data-i18n-aria="a.menu" aria-label="Otevřít menu" aria-expanded="false" aria-controls="nav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="scanbar" id="scanbar"></div>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="tag">Firewall: active</div>
+        <h1>Adam<span class="sur glitch" data-text="Justin">Justin</span></h1>
+        <div class="role"><span id="role">SysAdmin</span><span class="cur">_</span></div>
+        <p class="lead" data-i18n="h.lead">Stavím a zabezpečuji sítě, starám se o servery a hledám slabá místa dřív, než je najde někdo jiný. Blue team srdcem, homelab po nocích.</p>
+        <ul class="facts">
+          <li data-i18n="h.f1"><b>2 roky</b> síťový inženýr a správce sítí</li>
+          <li><b>CompTIA</b> Security+</li>
+          <li data-i18n="h.f3"><b>Cisco</b> certifikace</li>
+          <li data-i18n="h.f4"><b>3 roky</b> vedení technických kroužků</li>
+        </ul>
+        <div class="actions">
+          <a class="btn pri" href="#projekty" data-i18n="h.b1">./projekty.sh</a>
+          <a class="btn" href="#log" data-i18n="h.b2">cat kariera.log</a>
+          <a class="btn sq" href="https://www.linkedin.com/in/adam-justin-7a2428299" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a class="btn sq" href="https://github.com/adam-justin-code" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel soc" data-i18n-aria="a.soc" aria-label="Ukázkový bezpečnostní dashboard se simulovanými daty">
+          <div class="hd"><span>SOC_DASHBOARD <span class="demo">DEMO</span></span><span class="leds" id="leds"></span></div>
+          <div class="tiles">
+            <div class="tile"><small>THREATS_BLOCKED</small><b class="g" id="blocked">18 432</b></div>
+            <div class="tile" id="privTile"><small>PRIV_LEVEL</small><b id="priv">guest</b></div>
+            <div class="tile"><small>SESSION_TIME</small><b id="sess">00:00:00</b></div>
+            <div class="tile"><small>FW_STATUS</small><b class="g">ACTIVE</b></div>
+          </div>
+          <div class="meters">
+            <div class="meter"><span>CPU</span><div class="bar"><span id="mCpu"></span></div><em id="vCpu">0%</em></div>
+            <div class="meter"><span>RAM</span><div class="bar"><span id="mRam"></span></div><em id="vRam">0%</em></div>
+            <div class="meter"><span>NET</span><div class="bar"><span id="mNet"></span></div><em id="vNet">0%</em></div>
+          </div>
+          <div class="stream" id="stream" aria-hidden="true"></div>
+          <div class="ft"><span>CPU_TEMP: <b id="temp">41°C</b></span><span>PKT/S: <b id="pkt">1 204</b></span></div>
+        </div>
+        <div class="hint" data-i18n="h.hint">SIMULOVANÁ DATA · SCROLL DOWN TO <b>ESCALATE PRIVILEGES</b> ↓</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHOAMI ================= -->
+  <section class="sec" id="whoami">
+    <div class="wrap">
+      <div class="shead rv"><h2 class="sh">whoami</h2><div class="sh-sub">uid=1000(adam) groups=sysadmin,netops,blueteam</div><div class="line"></div></div>
+      <div class="who">
+        <div class="txt rv">
+          <p class="quote" data-i18n="w.q">Baví mě vědět, jak věci fungují uvnitř: kudy vede který kabel, co běží na kterém portu a kde by se dalo dostat dovnitř.</p>
+          <p data-i18n="w.p1">Studuji IT na Přírodovědecké fakultě Univerzity J. E. Purkyně v Ústí nad Labem a v Datovém centru Ústeckého kraje mám za sebou dva roky praxe jako síťový inženýr a správce sítí. Starám se o to, aby síť běžela a provoz měl přehled o každém zařízení, racku a propojení.</p>
+          <p data-i18n="w.p2">Kyberbezpečnosti se věnuji i mimo práci: mám certifikaci CompTIA Security+, síťové certifikace od Cisca, doma si stavím homelab a zkouším bug hunting. S týmem jsem skončil třetí na hackathonu UJEP 2025 a teď vedu tým, který staví síťový simulátor NetLab.</p>
+          <p data-i18n="w.p3">A protože to, co umím, rád předávám dál, už tři roky vedu technické kroužky v DDM Ústí nad Labem.</p>
+        </div>
+        <div class="panel card rv">
+          <div class="ch"><span>ACCESS_CARD</span><b>● VERIFIED</b></div>
+          <dl>
+            <dt>USER</dt><dd>adam.justin</dd>
+            <dt>ROLE</dt><dd>Network Engineer</dd>
+            <dt>CLEARANCE</dt><dd class="g">Security+</dd>
+            <dt>BASE</dt><dd>Ústí nad Labem</dd>
+            <dt>ACTIVE_SESSIONS</dt><dd>DCUK · UJEP · DDM</dd>
+            <dt>FOCUS</dt><dd data-i18n="w.focus">sítě, hardening, blue team</dd>
+            <dt>SHELL</dt><dd>/bin/bash</dd>
+            <dt>OFF_DUTY</dt><dd data-i18n="w.off">homelab, 3D tisk, hardware</dd>
+          </dl>
+          <div class="code"></div>
+          <div class="codet"><span>ID 0x41_4A</span><span>EXP: NEVER</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LOG / KARIÉRA ================= -->
+  <section class="sec alt" id="log">
+    <div class="wrap">
+      <div class="shead rv"><h2 class="sh" data-i18n="l.t">/var/log/kariera.log</h2><div class="sh-sub" data-i18n="l.s">tail -f — nejnovější záznamy nahoře</div><div class="line"></div></div>
+      <div class="logs">
+        <div>
+          <article class="panel entry rv">
+            <div class="meta"><span class="lvl run" data-i18n="l.e1y">2 ROKY PRAXE</span><span>PID 04</span><span>NETWORK ENGINEER</span></div>
+            <h3 data-i18n="l.e1h">Síťový inženýr &amp; správce sítí</h3>
+            <div class="org" data-i18n="l.dcuk">DCUK – Datové centrum Ústeckého kraje</div>
+            <ul>
+              <li data-i18n="l.e1a">Správa a konfigurace síťových prvků: routery, switche, firewally.</li>
+              <li data-i18n="l.e1b">Návrh, údržba a rozšiřování sítě včetně VLAN a segmentace.</li>
+              <li data-i18n="l.e1c">Řešení výpadků a incidentů, dohled nad provozem sítě.</li>
+            </ul>
+          </article>
+          <article class="panel entry rv">
+            <div class="meta"><span class="lvl run">RUNNING</span><span>PID 03</span><span data-i18n="l.e2u">UPTIME ~3 ROKY</span><span>DPP · PART-TIME</span></div>
+            <h3 data-i18n="l.e2h">Síťová infrastruktura &amp; dokumentace</h3>
+            <div class="org" data-i18n="l.dcuk">DCUK – Datové centrum Ústeckého kraje</div>
+            <ul>
+              <li data-i18n="l.e2a">Správa a dokumentace síťové infrastruktury: racky, topologie a zapojení zařízení.</li>
+              <li data-i18n="l.e2b">Migrace inventáře mezi systémy a příprava prostředí pro více organizací.</li>
+              <li data-i18n="l.e2c">Rozšiřování nástrojů o pluginy a vizualizace topologie, aby měl provoz přehled o každém zařízení.</li>
+            </ul>
+          </article>
+          <article class="panel entry rv">
+            <div class="meta"><span class="lvl run" data-i18n="l.e3y">3 ROKY PRAXE</span><span>PID 02</span><span data-i18n="l.e3r">LEKTOR</span></div>
+            <h3 data-i18n="l.e3h">Vedoucí technických kroužků</h3>
+            <div class="org" data-i18n="l.e3o">DDM Ústí nad Labem</div>
+            <ul>
+              <li data-i18n="l.e3a">Příprava a vedení technických kroužků pro děti a mládež.</li>
+              <li data-i18n="l.e3b">Vysvětlit technické věci tak, aby jim rozuměl každý, a udržet skupinu u práce.</li>
+            </ul>
+          </article>
+          <article class="panel entry rv">
+            <div class="meta"><span class="lvl done">COMPLETED</span><span>PID 01</span><span data-i18n="l.e4r">ODBORNÁ PRAXE</span></div>
+            <h3 data-i18n="l.e4h">Učitel odborné praxe</h3>
+            <div class="org" data-i18n="l.e4o">Školní praxe</div>
+            <ul>
+              <li data-i18n="l.e4a">Vedení skupiny studentů na projektu od zadání po výsledek.</li>
+            </ul>
+          </article>
+          <article class="panel entry rv">
+            <div class="meta"><span class="lvl edu">IN_PROGRESS</span><span data-i18n="l.e5r">3. ROČNÍK</span></div>
+            <h3 data-i18n="l.e5h">IT, Přírodovědecká fakulta</h3>
+            <div class="org" data-i18n="l.e5o">Univerzita J. E. Purkyně v Ústí nad Labem</div>
+          </article>
+        </div>
+        <aside class="side rv">
+          <h4>/etc/ssl/certs</h4>
+          <div class="panel">
+            <div class="cert"><div><b>CompTIA Security+</b><span data-i18n="l.c1">mezinárodní certifikace v kyberbezpečnosti</span></div><em>VALID</em></div>
+            <div class="cert"><div><b>Cisco</b><span data-i18n="l.c2">certifikace v oblasti počítačových sítí</span></div><em>VALID</em></div>
+          </div>
+          <h4>/var/log/achievements</h4>
+          <div class="panel">
+            <div class="cert"><div><b>Hackathon UJEP 2025</b><span data-i18n="l.c3">týmová soutěž</span></div><em class="gold" data-i18n="l.c3b">3. MÍSTO</em></div>
+            <div class="cert"><div><b>NetLab</b><span data-i18n="l.c4">vedení vývojového týmu</span></div><em>TEAM LEAD</em></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STACK (htop) ================= -->
+  <section class="sec" id="stack">
+    <div class="wrap">
+      <div class="shead rv"><h2 class="sh">htop — stack</h2><div class="sh-sub" data-i18n="s.s">procesy, které u mě běží nejčastěji</div><div class="line"></div></div>
+      <div class="tabs rv" id="tabs" role="tablist">
+        <button class="on" data-f="ALL">ALL</button>
+        <button data-f="SECURITY">Security</button>
+        <button data-f="NETWORK">Network</button>
+        <button data-f="SYSTEMS">Systems</button>
+        <button data-f="DEV">Dev</button>
+      </div>
+      <div class="panel htop rv">
+        <div class="sum" id="sum"></div>
+        <table>
+          <thead><tr><th class="pid">PID</th><th>PROCESS</th><th class="gr">GROUP</th><th>STATE</th></tr></thead>
+          <tbody id="skills"></tbody>
+        </table>
+        <div class="leg" data-i18n="s.leg"><span><span class="st run">RUNNING</span> = používám pravidelně</span><span><span class="st learn">LEARNING</span> = aktivně se zlepšuji</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJEKTY ================= -->
+  <section class="sec alt" id="projekty">
+    <div class="wrap">
+      <div class="shead rv"><h2 class="sh" data-i18n="p.t">Case files — projekty</h2><div class="sh-sub" data-i18n="p.s">ls -la ~/projekty</div><div class="line"></div></div>
+      <div class="cases">
+        <article class="panel case rv">
+          <div class="meta"><span>CASE_01</span><b>NET_SIMULATION</b></div>
+          <h3>NETLAB</h3>
+          <p data-i18n="p.1">Týmový projekt, který vedu. Webová simulace počítačové sítě napsaná v Go, kde si člověk může bezpečně zkoušet zapojení a chování sítě. Architektura je připravená na pozdější napojení na kybernetický polygon (cyber range) nad Proxmoxem.</p>
+          <div class="chips"><span>Go</span><span>Web</span><span data-i18n="p.1c">Síťová simulace</span><span data-i18n="p.1d">Proxmox (plán)</span></div>
+          <div class="role">ROLE: <b>TEAM LEAD</b> · <a href="https://github.com/adam-justin-code" target="_blank" rel="noopener">GITHUB ↗</a></div>
+        </article>
+        <article class="panel case rv">
+          <div class="meta"><span>CASE_02</span><b>SELF_HOSTED</b></div>
+          <h3>HOMELAB</h3>
+          <p data-i18n="p.2">Domácí laboratoř na mini PC SOYO M2 Air (Intel N4000, 6 GB RAM). Místo, kde si zkouším Linux, self-hosting a zabezpečení služeb dřív, než je nasadím naostro. Malý stroj, velké plány.</p>
+          <div class="chips"><span>Linux</span><span>Self-hosting</span><span>Hardening</span></div>
+          <div class="role">STATUS: <b>BUILDING</b></div>
+        </article>
+        <article class="panel case rv">
+          <div class="meta"><span>CASE_03</span><b>HARDWARE</b></div>
+          <h3>DECK//2350</h3>
+          <p data-i18n="p.3">Cyberpunkový kryt pro Pimoroni Tufty 2350, který jsem navrhl do soutěže Printables × Pimoroni Badgeware. Vlastní 3D model připravený k tisku, z malé desky dělá kapesní cyberdeck.</p>
+          <div class="chips"><span data-i18n="p.3c">3D modelování</span><span data-i18n="p.3d">3D tisk</span><span>Tufty 2350</span></div>
+          <div class="role" data-i18n="p.3r">ROLE: <b>AUTOR</b></div>
+        </article>
+        <article class="panel case rv">
+          <div class="meta"><span>CASE_04</span><b>COMPETITION</b></div>
+          <h3>HACKATHON UJEP '25</h3>
+          <p data-i18n="p.4">Týmová práce pod časovým tlakem: od nápadu po funkční řešení za pár hodin. Odnesli jsme si třetí místo a spoustu zkušeností s tím, jak rychle a prakticky dotáhnout věc do konce.</p>
+          <div class="chips"><span data-i18n="p.4c">Týmová práce</span><span data-i18n="p.4d">Rychlý prototyp</span></div>
+          <div class="role" data-i18n="p.4r">VÝSLEDEK: <b>3. MÍSTO</b></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LAB ================= -->
+  <section class="sec" id="lab">
+    <div class="wrap">
+      <div class="shead rv"><h2 class="sh" data-i18n="t.t">Live terminál</h2><div class="sh-sub" data-i18n="t.s">vyzkoušej si to — napiš „help“</div><div class="line"></div></div>
+      <div class="lab">
+        <div class="panel term rv">
+          <div class="tbar"><i></i><i></i><i></i><span>guest@adamjustin: ~</span></div>
+          <div class="tbody" id="tbody">
+            <pre id="tout"></pre>
+            <div class="inrow"><span class="pr">guest@adamjustin<b>:~$</b></span><input id="tin" data-i18n-aria="a.tin" aria-label="Příkaz do terminálu" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+          </div>
+          <div class="quick" id="quick">
+            <button>help</button><button>whoami</button><button>neofetch</button><button>skills</button><button>nmap</button><button>sudo su</button>
+          </div>
+        </div>
+        <div class="panel fw rv">
+          <div class="hd"><span>FIREWALL_MONITOR</span><span class="leds"><i class="on"></i><i class="on"></i><i></i></span></div>
+          <div class="threat" id="threat">THREAT_LEVEL: <b id="tlv">LOW</b><div class="bar"><span id="tbar"></span></div></div>
+          <div class="cnt">
+            <div><small>SSH_BRUTE</small><b id="cSsh">0</b></div>
+            <div><small>PORT_SCAN</small><b id="cScan">0</b></div>
+            <div><small>WEB_EXPLOIT</small><b id="cWeb">0</b></div>
+          </div>
+          <div class="fwlist" id="fwlist"></div>
+          <button class="btn red" id="attack" data-i18n="t.atk">Simulovat útok</button>
+          <div class="note" data-i18n="t.note">Simulace. IP adresy jsou z dokumentačních rozsahů RFC 5737.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLUŽBY ================= -->
+  <section class="sec alt" id="sluzby">
+    <div class="wrap">
+      <div class="shead rv"><h2 class="sh" data-i18n="o.t">Open ports — čím přispěju</h2><div class="sh-sub" data-i18n="o.s">oblasti, které můžu přinést do týmu</div><div class="line"></div></div>
+      <div class="panel nmap rv">
+        <div class="cmd"><b>$</b> nmap -sV adamjustin <span class="m"># Starting Nmap … host is up (0.002s latency)</span></div>
+        <table>
+          <thead><tr><th>PORT</th><th>STATE</th><th>SERVICE</th><th data-i18n="o.th">VERSION / POPIS</th></tr></thead>
+          <tbody>
+            <tr><td>53/udp</td><td>open</td><td data-i18n="o.n1">sítě</td><td data-i18n="o.d1">Routery, switche, VLAN a segmentace, firewall, VPN a Wi-Fi. Dva roky praxe jako síťový inženýr a správce sítí.</td></tr>
+            <tr><td>443/tcp</td><td>open</td><td data-i18n="o.n2">bezpečnost</td><td data-i18n="o.d2">Hardening, správa přístupů a dvoufázového ověření, ochrana e-mailu (SPF, DKIM, DMARC). Certifikace CompTIA Security+.</td></tr>
+            <tr><td>22/tcp</td><td>open</td><td data-i18n="o.n3">správa-systémů</td><td data-i18n="o.d3">Linux servery, aktualizace, uživatelé a oprávnění, virtualizace v homelabu.</td></tr>
+            <tr><td>161/udp</td><td>open</td><td data-i18n="o.n4">inventář-a-dokumentace</td><td data-i18n="o.d4">Přehled zařízení, racků a topologie, aby tým vždy věděl, co kde běží a kam vede který kabel.</td></tr>
+            <tr><td>873/tcp</td><td>open</td><td data-i18n="o.n5">zálohy</td><td data-i18n="o.d5">Zálohování a pravidelné testy obnovy, protože záloha, kterou nikdo nezkusil obnovit, není záloha.</td></tr>
+            <tr><td>1337/tcp</td><td>open</td><td data-i18n="o.n6">vedení-a-předávání</td><td data-i18n="o.d6">Tři roky vedení technických kroužků a vedení týmu NetLab. Umím věci vysvětlit a předat dál.</td></tr>
+          </tbody>
+        </table>
+        <div class="done" data-i18n="o.done">
+          Service detection performed.<br>
+          Nmap done: 1 host up — Ústí nad Labem, <b>otevřený novým pracovním příležitostem</b>.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KONTAKT ================= -->
+  <section class="sec" id="kontakt">
+    <div class="wrap">
+      <div class="shead rv"><h2 class="sh">Establish connection</h2><div class="sh-sub" data-i18n="c.s">ozvi se — odpovím nejpozději další pracovní den</div><div class="line"></div></div>
+      <div class="contact">
+        <div class="rv">
+          <div class="ssh"><span class="m">$</span> ssh adam@justin<span class="cur">_</span></div>
+          <a class="bigphone" href="tel:+420702910870">702 910 870</a>
+          <ul class="clist">
+            <li><span>E-MAIL</span><a href="mailto:adamjustinssk@gmail.com">adamjustinssk@gmail.com</a></li>
+            <li><span data-i18n="c.tel">TELEFON</span><a href="tel:+420702910870">+420 702 910 870</a></li>
+            <li><span data-i18n="c.loc">LOKACE</span>Ústí nad Labem, CZ</li>
+            <li><span>LINKEDIN</span><a href="https://www.linkedin.com/in/adam-justin-7a2428299" target="_blank" rel="noopener">adam-justin ↗</a></li>
+            <li><span>GITHUB</span><a href="https://github.com/adam-justin-code" target="_blank" rel="noopener">adam-justin-code ↗</a></li>
+            <li><span>STATUS</span><span class="g" style="letter-spacing:0;font-size:.9rem;padding:0" data-i18n="c.st">● otevřený novým příležitostem</span></li>
+          </ul>
+        </div>
+        <form class="panel rv" id="form">
+          <div class="fh">NEW_MESSAGE // ENCRYPTED_CHANNEL</div>
+          <div class="f2">
+            <label><span data-i18n="c.fn">Jméno</span><input name="jmeno" autocomplete="name" required></label>
+            <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+          </div>
+          <label><span data-i18n="c.ft">Téma</span>
+            <select name="tema">
+              <option data-i18n="c.o1">Pracovní nabídka</option>
+              <option data-i18n="c.o2">Brigáda / stáž</option>
+              <option data-i18n="c.o3">Spolupráce na projektu</option>
+              <option data-i18n="c.o4">Něco jiného</option>
+            </select>
+          </label>
+          <label><span data-i18n="c.fm">Zpráva</span><textarea name="zprava" data-i18n-ph="c.ph" placeholder="> napiš mi, o co jde…" required></textarea></label>
+          <label class="consent"><input type="checkbox" required><span data-i18n="c.fc">Souhlasím se zpracováním údajů za účelem odpovědi na zprávu.</span></label>
+          <button class="btn pri" type="submit" data-i18n="c.send">./odeslat --now</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div><b>© <span id="y"></span> Adam Justin</b> · Ústí nad Labem · <a href="https://www.linkedin.com/in/adam-justin-7a2428299" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/adam-justin-code" target="_blank" rel="noopener">GitHub</a></div>
+    <div>no cookies · no trackers · just HTML, CSS &amp; JS <span class="g">●</span></div>
+  </div>
+</footer>
+<a class="totop" id="totop" href="#" data-i18n-aria="a.top" aria-label="Nahoru">↑</a>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+  const pick = a => a[rand(0, a.length - 1)];
+  const fmt = n => n.toLocaleString('cs-CZ');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // IP adresy jen z dokumentačních rozsahů (RFC 5737), žádné skutečné adresy
+  const ip = () => `${pick(['203.0.113', '198.51.100', '192.0.2'])}.${rand(2, 254)}`;
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  let lang = '';
+  try { lang = localStorage.getItem('lang') || ''; } catch (e) {}
+  if (!['cs', 'en', 'de'].includes(lang)) {
+    const n = (navigator.language || 'cs').toLowerCase();
+    lang = n.startsWith('de') ? 'de' : (n.startsWith('cs') || n.startsWith('sk')) ? 'cs' : 'en';
+  }
+  const SK = {"en": {"Bezpečnostní základy": "Security fundamentals", "Linux, Windows, síťové prvky": "Linux, Windows, network devices", "pravidla, segmentace, vzdálený přístup": "rules, segmentation, remote access", "VLAN & segmentace": "VLANs & segmentation", "Síťová dokumentace": "Network documentation", "racky · topologie · IPAM": "racks · topology · IPAM", "firemní a hostovská síť": "corporate & guest network", "Zálohování & obnova": "Backup & recovery", "Virtualizace": "Virtualization"}, "de": {"Bezpečnostní základy": "Sicherheitsgrundlagen", "Linux, Windows, síťové prvky": "Linux, Windows, Netzwerkgeräte", "pravidla, segmentace, vzdálený přístup": "Regeln, Segmentierung, Fernzugriff", "VLAN & segmentace": "VLANs & Segmentierung", "Síťová dokumentace": "Netzwerkdokumentation", "racky · topologie · IPAM": "Racks · Topologie · IPAM", "firemní a hostovská síť": "Firmen- und Gastnetz", "Zálohování & obnova": "Backup & Wiederherstellung", "Virtualizace": "Virtualisierung"}};
+  const tr = t => (lang === 'cs' ? t : (SK[lang][t] || t));
+
+  $('#y').textContent = new Date().getFullYear();
+
+  /* ---- menu ---- */
+  const nav = $('#nav'), menu = $('#menu');
+  menu.addEventListener('click', () => menu.setAttribute('aria-expanded', nav.classList.toggle('open')));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded', false); }));
+
+  /* ---- reveal ---- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  /* ---- scroll: progress bar, priv escalation, aktivní odkaz ---- */
+  const privEl = $('#priv'), privTile = $('#privTile'), bar = $('#scanbar'), totop = $('#totop');
+  const sections = [...document.querySelectorAll('main section[id]')];
+  const links = [...nav.querySelectorAll('a')];
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? scrollY / max : 0;
+    bar.style.width = (p * 100) + '%';
+    const lv = p < .2 ? 'guest' : p < .5 ? 'user' : p < .85 ? 'sudo' : 'root';
+    if (privEl.textContent !== lv) { privEl.textContent = lv; privTile.classList.toggle('alert', lv === 'root'); }
+    totop.classList.toggle('show', scrollY > 700);
+    let cur = '';
+    sections.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .4) cur = s.id; });
+    links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---- role typing ---- */
+  const roles = ['SysAdmin', 'Network Engineer', 'Blue Team', 'Cyber Security', 'Homelab Enjoyer'];
+  const roleEl = $('#role');
+  if (!reduce) {
+    let ri = 0, ci = roles[0].length, del = true;
+    setTimeout(function tick() {
+      const w = roles[ri];
+      if (del) { ci--; if (ci <= 0) { del = false; ri = (ri + 1) % roles.length; } }
+      else { ci++; if (ci >= roles[ri].length) { del = true; roleEl.textContent = roles[ri]; return setTimeout(tick, 2200); } }
+      roleEl.textContent = (del ? w : roles[ri]).slice(0, ci);
+      setTimeout(tick, del ? 45 : 85);
+    }, 2200);
+  }
+
+  /* ---- SOC dashboard ---- */
+  const leds = $('#leds');
+  for (let i = 0; i < 12; i++) leds.appendChild(document.createElement('i'));
+  const ledEls = [...leds.children];
+  let blocked = 18432, cpu = 23, ram = 41, net = 30;
+  const t0 = Date.now();
+  const setM = (id, v) => { $('#m' + id).style.width = v + '%'; $('#v' + id).textContent = Math.round(v) + '%'; };
+  const walk = (v, lo, hi, s) => Math.min(hi, Math.max(lo, v + (Math.random() - .5) * s));
+  setInterval(() => {
+    const s = Math.floor((Date.now() - t0) / 1000);
+    $('#sess').textContent = [s / 3600, (s % 3600) / 60, s % 60].map(x => String(Math.floor(x)).padStart(2, '0')).join(':');
+  }, 1000);
+  setInterval(() => {
+    cpu = walk(cpu, 8, 78, 18); ram = walk(ram, 35, 62, 5); net = walk(net, 5, 92, 30);
+    setM('Cpu', cpu); setM('Ram', ram); setM('Net', net);
+    $('#temp').textContent = Math.round(36 + cpu / 6) + '°C';
+    $('#pkt').textContent = fmt(Math.round(400 + net * 22));
+    ledEls.forEach(l => { const r = Math.random(); l.className = r > .55 ? 'on' : r > .5 ? 'hot' : ''; });
+  }, 900);
+
+  const stream = $('#stream');
+  const tpl = [
+    () => [`[fw] DROP IN=eth0 SRC=${ip()} DPT=${pick([22, 23, 445, 3389, 8080])}`, 'w'],
+    () => [`[fail2ban] Ban ${ip()} (sshd)`, 'w'],
+    () => [`[sshd] Failed password for root from ${ip()}`, 'w'],
+    () => [`[ids] ET SCAN Nmap SYN scan from ${ip()}`, 'w'],
+    () => [`[backup] snapshot OK – ${rand(12, 48)} GB, verified`, 'ok'],
+    () => [`[apt] security updates – 0 pending`, 'ok'],
+    () => [`[tls] certificate valid, ${rand(30, 89)} days left`, 'i'],
+    () => [`[vpn] tunnel wg0 up, peer handshake OK`, 'i'],
+    () => [`[monitor] all services healthy (${rand(11, 14)}/${14})`, 'ok']
+  ];
+  const pushStream = () => {
+    const [txt, cls] = pick(tpl)();
+    const d = document.createElement('div');
+    const t = new Date().toTimeString().slice(0, 8);
+    d.className = cls; d.textContent = `${t} ${txt}`;
+    stream.appendChild(d);
+    while (stream.children.length > 8) stream.firstChild.remove();
+    if (cls === 'w') { blocked += rand(1, 4); $('#blocked').textContent = fmt(blocked); }
+  };
+  for (let i = 0; i < 6; i++) pushStream();
+  (function loop() { pushStream(); setTimeout(loop, rand(700, 1600)); })();
+
+  /* ---- skills (htop) ---- */
+  const SKILLS = [
+    ['Bezpečnostní základy', 'CompTIA Security+', 'SECURITY', 90, 1],
+    ['Hardening & patch management', 'Linux, Windows, síťové prvky', 'SECURITY', 80, 1],
+    ['Firewall & VPN', 'pravidla, segmentace, vzdálený přístup', 'SECURITY', 80, 1],
+    ['E-mail security', 'SPF · DKIM · DMARC', 'SECURITY', 75, 1],
+    ['Bug hunting', 'Web3', 'SECURITY', 50, 0],
+    ['Routing & switching', 'Cisco', 'NETWORK', 85, 1],
+    ['VLAN & segmentace', '', 'NETWORK', 82, 1],
+    ['Síťová dokumentace', 'racky · topologie · IPAM', 'NETWORK', 90, 1],
+    ['Wi-Fi', 'firemní a hostovská síť', 'NETWORK', 70, 1],
+    ['Linux', '', 'SYSTEMS', 80, 1],
+    ['Zálohování & obnova', '', 'SYSTEMS', 80, 1],
+    ['Microsoft 365', '', 'SYSTEMS', 70, 1],
+    ['Virtualizace', 'Proxmox', 'SYSTEMS', 65, 0],
+    ['Docker', '', 'SYSTEMS', 60, 0],
+    ['Luau', 'Roblox', 'DEV', 75, 1],
+    ['Bash', '', 'DEV', 70, 1],
+    ['HTML / CSS / JS', '', 'DEV', 70, 1],
+    ['Python', '', 'DEV', 65, 1],
+    ['Go', 'NetLab', 'DEV', 55, 0]
+  ];
+  const tbody = $('#skills'), sum = $('#sum');
+  let curF = 'ALL';
+  const renderSkills = f => {
+    curF = f;
+    const list = SKILLS.filter(s => f === 'ALL' || s[2] === f).sort((a, b) => b[4] - a[4]);
+    const run = list.filter(s => s[4]).length;
+    sum.innerHTML = `<span>Tasks: <b>${list.length}</b> total, <b>${run}</b> running, <b>${list.length - run}</b> learning</span><span>Filter: <b>${f}</b></span>`;
+    tbody.innerHTML = list.map((s, i) => `<tr>
+      <td class="pid">${1000 + SKILLS.indexOf(s) * 7}</td>
+      <td class="nm"><b>${tr(s[0])}</b>${s[1] ? `<small>${tr(s[1])}</small>` : ''}</td>
+      <td class="gr">${s[2]}</td>
+      <td><span class="st ${s[4] ? 'run' : 'learn'}">${s[4] ? 'RUNNING' : 'LEARNING'}</span></td></tr>`).join('');
+  };
+  let skillsShown = false;
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !skillsShown) { skillsShown = true; renderSkills('ALL'); o.disconnect(); } }, { threshold: .15 }).observe($('#stack'));
+  $('#tabs').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $('#tabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    skillsShown = true; renderSkills(b.dataset.f);
+  });
+
+  /* ---- firewall monitor ---- */
+  const fwlist = $('#fwlist'), counters = { Ssh: 0, Scan: 0, Web: 0 };
+  let attacking = false, fwVisible = false;
+  const fwTypes = [['SSH', 22, 'Ssh'], ['SCAN', 0, 'Scan'], ['HTTP', 443, 'Web'], ['SMB', 445, 'Scan'], ['RDP', 3389, 'Scan'], ['HTTP', 80, 'Web'], ['SSH', 2222, 'Ssh']];
+  const fwRow = (forced) => {
+    const [type, port, c] = forced || pick(fwTypes);
+    const d = document.createElement('div');
+    d.innerHTML = `<span>${new Date().toTimeString().slice(0, 8)}</span><span>${ip()}</span><span>${type}${port ? ':' + port : ''}</span><b>BLOCKED</b>`;
+    fwlist.appendChild(d);
+    while (fwlist.children.length > 11) fwlist.firstChild.remove();
+    counters[c]++; $('#c' + c).textContent = counters[c];
+  };
+  const fwMsg = (txt) => { const d = document.createElement('div'); d.className = 'mit'; d.textContent = txt; fwlist.appendChild(d); while (fwlist.children.length > 11) fwlist.firstChild.remove(); };
+  const setThreat = (hi, w) => { $('#threat').classList.toggle('high', hi); $('#tlv').textContent = hi ? 'HIGH' : 'LOW'; $('#tbar').style.width = w + '%'; };
+  for (let i = 0; i < 5; i++) fwRow();
+  new IntersectionObserver(es => fwVisible = es[0].isIntersecting).observe($('#lab'));
+  (function fwLoop() { if (fwVisible && !attacking) fwRow(); setTimeout(fwLoop, rand(1400, 3000)); })();
+  const attack = (label = 'SSH brute-force') => {
+    if (attacking) return; attacking = true;
+    setThreat(true, 92);
+    fwMsg(`!! ALERT: ${label} detected`);
+    let n = 0;
+    const iv = setInterval(() => { fwRow(pick([['SSH', 22, 'Ssh'], ['SCAN', 0, 'Scan'], ['HTTP', 443, 'Web']])); if (++n > 13) {
+      clearInterval(iv);
+      setTimeout(() => { fwMsg(T().mit); setThreat(false, 12); attacking = false; }, 700);
+    } }, 140);
+  };
+  $('#attack').addEventListener('click', () => attack());
+
+  /* ---- terminál ---- */
+  const out = $('#tout'), tin = $('#tin'), tb = $('#tbody');
+  const hist = []; let hi = 0;
+  const print = html => { out.innerHTML += html + '\n'; tb.scrollTop = tb.scrollHeight; };
+  const P = '<span class="pr">guest@adamjustin<b>:~$</b></span> ';
+  const LI = 'https://www.linkedin.com/in/adam-justin-7a2428299', GH = 'https://github.com/adam-justin-code';
+  const g = t => `<span class="g">${t}</span>`;
+  const link = (h, t) => `<a href="${h}"${h[0] === '#' ? '' : ' target="_blank" rel="noopener"'}>${t}</a>`;
+  const TT = {"cs": {"welcome": "Vítej. Napiš <span class=\"g\">help</span> pro seznam příkazů.", "helpHead": "Dostupné příkazy:", "h": ["kdo jsem", "co umím", "na čem pracuji", "certifikace", "jak mě kontaktovat", "moje profily", "info o systému", "sken otevřených portů (oblasti)", "soubory"], "whoami": "adam.justin — síťový inženýr, sysadmin, blue team.\nStudent IT na PřF UJEP, 2 roky jako síťový inženýr a správce sítí v DCUK, CompTIA Security+.", "more": "detail v sekci", "or": "nebo formulář v sekci", "sec": ["stack", "projekty", "oblasti", "kontakt"], "proj": ["webová simulace sítě v Go (team lead)", "mini PC SOYO, Linux, self-hosting", "cyberpunk kryt pro Tufty 2350", "3. místo, hackathon UJEP 2025"], "certs": ["Cisco – síťové certifikace", "3. místo"], "status": "otevřený novým příležitostem", "ports": ["sítě", "bezpečnost", "správa-systémů", "inventář-a-dokumentace", "zálohy", "vedení-a-předávání"], "catMissing": "cat: chybí název souboru", "cd": "Tady se nikam nechodí. Zkus <span class=\"g\">projects</span>.", "look": "(mrkni na firewall monitor →)", "rmrf": "Hezký pokus. Zálohy existují a obnovu pravidelně testuju.", "exit": "logout… Hezký den! (terminál zůstane otevřený, kdyby ses chtěl vrátit)", "hack": "Hack the planet! …ale jen s povolením a v rámci scope.", "nf": "command not found. Zkus <span class=\"g\">help</span>.", "empty": "(prázdná)", "mit": "✓ MITIGATED – zdroj zabanován (fail2ban), pravidla aktualizována", "loc": "cs-CZ"}, "en": {"welcome": "Welcome. Type <span class=\"g\">help</span> for a list of commands.", "helpHead": "Available commands:", "h": ["who I am", "what I can do", "what I work on", "certifications", "how to reach me", "my profiles", "system info", "scan open ports (areas)", "files"], "whoami": "adam.justin — network engineer, sysadmin, blue team.\nIT student at UJEP (Faculty of Science), 2 years as a network engineer and administrator at DCUK, CompTIA Security+.", "more": "details in section", "or": "or use the form in section", "sec": ["stack", "projects", "areas", "contact"], "proj": ["web network simulation in Go (team lead)", "SOYO mini PC, Linux, self-hosting", "cyberpunk case for the Tufty 2350", "3rd place, UJEP Hackathon 2025"], "certs": ["Cisco – networking certifications", "3rd place"], "status": "open to new opportunities", "ports": ["networking", "security", "sysadmin", "inventory-and-docs", "backups", "mentoring-and-leading"], "catMissing": "cat: missing file operand", "cd": "There's nowhere to go here. Try <span class=\"g\">projects</span>.", "look": "(check the firewall monitor →)", "rmrf": "Nice try. Backups exist and I test restores regularly.", "exit": "logout… Have a nice day! (the terminal stays open in case you want to come back)", "hack": "Hack the planet! …but only with permission and within scope.", "nf": "command not found. Try <span class=\"g\">help</span>.", "empty": "(empty)", "mit": "✓ MITIGATED – source banned (fail2ban), rules updated", "loc": "en-GB"}, "de": {"welcome": "Willkommen. Tippen Sie <span class=\"g\">help</span> für eine Liste der Befehle.", "helpHead": "Verfügbare Befehle:", "h": ["wer ich bin", "was ich kann", "woran ich arbeite", "Zertifikate", "wie Sie mich erreichen", "meine Profile", "Systeminfo", "offene Ports scannen (Bereiche)", "Dateien"], "whoami": "adam.justin — Netzwerkingenieur, Sysadmin, Blue Team.\nIT-Student an der UJEP (Naturwiss. Fakultät), 2 Jahre als Netzwerkingenieur und -administrator im DCUK, CompTIA Security+.", "more": "Details im Abschnitt", "or": "oder das Formular im Abschnitt", "sec": ["stack", "projekte", "bereiche", "kontakt"], "proj": ["Web-Netzwerksimulation in Go (Teamleiter)", "Mini-PC SOYO, Linux, Self-Hosting", "Cyberpunk-Gehäuse für den Tufty 2350", "3. Platz, UJEP-Hackathon 2025"], "certs": ["Cisco – Netzwerkzertifikate", "3. Platz"], "status": "offen für neue Möglichkeiten", "ports": ["netzwerke", "sicherheit", "systemadministration", "inventar-und-doku", "backups", "führung-und-wissenstransfer"], "catMissing": "cat: Dateiname fehlt", "cd": "Hier geht es nirgendwohin. Versuchen Sie <span class=\"g\">projects</span>.", "look": "(schauen Sie auf den Firewall-Monitor →)", "rmrf": "Netter Versuch. Es gibt Backups, und ich teste die Wiederherstellung regelmäßig.", "exit": "logout… Schönen Tag noch! (das Terminal bleibt offen, falls Sie zurückkommen möchten)", "hack": "Hack the planet! …aber nur mit Erlaubnis und innerhalb des Scopes.", "nf": "command not found. Versuchen Sie <span class=\"g\">help</span>.", "empty": "(leer)", "mit": "✓ MITIGATED – Quelle gesperrt (fail2ban), Regeln aktualisiert", "loc": "de-DE"}};
+  const T = () => TT[lang];
+  const sec = (i, id) => `<span class="m">→ ${T().more} ${link(id, T().sec[i])}</span>`;
+  const uptime = () => { const s = Math.floor((Date.now() - t0) / 1000); return `${Math.floor(s / 60)} min ${s % 60} s`; };
+  const CMDS = {
+    help: () => {
+      const n = ['whoami', 'skills', 'projects', 'certs', 'contact', 'linkedin, github', 'neofetch', 'nmap', 'ls, cat'];
+      return T().helpHead + '\n' + n.map((c, i) => '  ' + g(c) + ' '.repeat(Math.max(2, 18 - c.length)) + T().h[i]).join('\n') + `\n  ${g('history')}, ${g('date')}, ${g('echo')}, ${g('clear')}`;
+    },
+    whoami: () => T().whoami,
+    skills: () => ['SECURITY', 'NETWORK', 'SYSTEMS', 'DEV'].map(gr => `<span class="c">${gr.padEnd(9)}</span> ${SKILLS.filter(s => s[2] === gr).map(s => tr(s[0])).join(', ')}`).join('\n') + '\n' + sec(0, '#stack'),
+    projects: () => ['netlab/', 'homelab/', 'deck2350/', 'hackathon25/'].map((d, i) => `drwxr-xr-x  ${g(d.padEnd(14))} ${T().proj[i]}`).join('\n') + '\n' + sec(1, '#projekty'),
+    certs: () => `[${g('VALID')}] CompTIA Security+\n[${g('VALID')}] ${T().certs[0]}\n[<span class="a">3RD</span>]   Hackathon UJEP 2025 — ${T().certs[1]}`,
+    contact: () => `tel:      ${link('tel:+420702910870', '+420 702 910 870')}
+e-mail:   ${link('mailto:adamjustinssk@gmail.com', 'adamjustinssk@gmail.com')}
+linkedin: ${link(LI, 'linkedin.com/in/adam-justin-7a2428299')}
+github:   ${link(GH, 'github.com/adam-justin-code')}
+<span class="m">→ ${T().or} ${link('#kontakt', T().sec[3])}</span>`,
+    linkedin: () => link(LI, LI),
+    github: () => link(GH, GH),
+    neofetch: () => {
+      const art = ['     .--------.', '    /  .--.  \\', '   |  |    |  |', "   |  '----'  |", '   |   [##]   |', '   |    ||    |', '    \\        /', "     '.____.'", ''];
+      const info = ['<span class="c">guest</span>@<span class="c">adamjustin</span>', '----------------',
+        g('OS:') + '       AdamOS (Linux based)', g('Host:') + '     Ústí nad Labem, CZ',
+        g('Uptime:') + '   ' + uptime(), g('Shell:') + '    bash',
+        g('Certs:') + '    Security+, Cisco', g('Jobs:') + '     DCUK · UJEP · DDM',
+        g('Status:') + '   ' + T().status];
+      return info.map((t, i) => `${g(esc(art[i].padEnd(19)))} ${t}`).join('\n');
+    },
+    nmap: () => 'PORT      STATE  SERVICE\n' + ['53/udp', '443/tcp', '22/tcp', '161/udp', '873/tcp', '1337/tcp'].map((p, i) => `${p.padEnd(10)}${g('open')}   ${T().ports[i]}`).join('\n') + '\n' + sec(2, '#sluzby'),
+    ls: a => a.includes('-a') ? `drwxr-xr-x  .\ndrwxr-xr-x  ..\n-r--------  <span class="r">.secret</span>\n-rw-r--r--  about.txt\n-rw-r--r--  certs.txt\n-rw-r--r--  kontakt.txt\ndrwxr-xr-x  ${g('projekty/')}` : `about.txt  certs.txt  kontakt.txt  ${g('projekty/')}`,
+    cat: a => {
+      const f = a[0];
+      if (!f) return T().catMissing;
+      if (f === 'about.txt') return CMDS.whoami();
+      if (f === 'certs.txt') return CMDS.certs();
+      if (f === 'kontakt.txt') return CMDS.contact();
+      if (f.startsWith('projekty')) return 'cat: projekty: Is a directory';
+      if (f === '.secret') return '<span class="r">cat: .secret: Permission denied</span>';
+      return `cat: ${esc(f)}: No such file or directory`;
+    },
+    cd: () => T().cd,
+    sudo: () => { setTimeout(() => attack('privilege escalation attempt (guest)'), 300); return `[sudo] password for guest: ********\n<span class="r">guest is not in the sudoers file. This incident will be reported.</span>\n<span class="m">${T().look}</span>`; },
+    su: () => CMDS.sudo(),
+    rm: a => a.join(' ').includes('-rf') ? T().rmrf : 'rm: Operation not permitted',
+    date: () => new Date().toLocaleString(T().loc),
+    echo: a => esc(a.join(' ')),
+    history: () => hist.map((h, i) => `${String(i + 1).padStart(4)}  ${esc(h)}`).join('\n') || T().empty,
+    exit: () => T().exit,
+    hack: () => T().hack,
+    ping: a => `PING ${esc(a[0] || 'adamjustin')}: 64 bytes, time=0.4 ms\n--- 1 packets transmitted, 1 received, 0% packet loss ---`,
+    clear: () => { out.innerHTML = ''; return null; }
+  };
+  const run = raw => {
+    const line = raw.trim();
+    print(P + esc(line));
+    if (!line) return;
+    hist.push(line); hi = hist.length;
+    const [cmd, ...args] = line.split(/\s+/);
+    const fn = CMDS[cmd.toLowerCase()];
+    const res = fn ? fn(args) : `bash: ${esc(cmd)}: ${T().nf}`;
+    if (res !== null && res !== undefined) print(res);
+  };
+  const resetTerm = () => { out.innerHTML = ''; print(`${g('AdamOS')} 1.0 — tty1\n${T().welcome}\n`); };
+  tin.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { run(tin.value); tin.value = ''; }
+    else if (e.key === 'ArrowUp') { if (hi > 0) { hi--; tin.value = hist[hi]; } e.preventDefault(); }
+    else if (e.key === 'ArrowDown') { if (hi < hist.length - 1) { hi++; tin.value = hist[hi]; } else { hi = hist.length; tin.value = ''; } e.preventDefault(); }
+    else if (e.key === 'Tab') {
+      e.preventDefault();
+      const m = Object.keys(CMDS).filter(k => k.startsWith(tin.value));
+      if (m.length === 1) tin.value = m[0];
+    } else if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); out.innerHTML = ''; }
+  });
+  tb.addEventListener('click', e => { if (!e.target.closest('a') && !getSelection().toString()) tin.focus({ preventScroll: true }); });
+  $('#quick').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { run(b.textContent); tin.focus({ preventScroll: true }); } });
+
+  /* ---- formulář: bez serveru otevře e-mail s předvyplněnou zprávou ---- */
+  $('#form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const body = `Jméno: ${f.get('jmeno')}\nE-mail: ${f.get('email')}\nTéma: ${f.get('tema')}\n\n${f.get('zprava')}`;
+    location.href = 'mailto:adamjustinssk@gmail.com?subject=' + encodeURIComponent('Web: ' + f.get('tema')) + '&body=' + encodeURIComponent(body);
+  });
+  /* ---- jazyky CS / EN / DE ---- */
+  const I18N = {"en": {"n2": "<i>02</i>career.log", "n4": "<i>04</i>projects", "n5": "<i>05</i>terminal", "n6": "<i>06</i>areas", "n7": "<i>07</i>contact", "h.lead": "I build and secure networks, look after servers and hunt for weak spots before someone else finds them. Blue team at heart, homelab by night.", "h.f1": "<b>2 years</b> network engineer &amp; administrator", "h.f3": "<b>Cisco</b> certifications", "h.f4": "<b>3 years</b> leading tech clubs", "h.b1": "./projects.sh", "h.b2": "cat career.log", "h.hint": "SIMULATED DATA · SCROLL DOWN TO <b>ESCALATE PRIVILEGES</b> ↓", "w.q": "I like knowing how things work on the inside: where every cable goes, what runs on which port and where someone could get in.", "w.p1": "I study IT at the Faculty of Science of Jan Evangelista Purkyně University in Ústí nad Labem and I have two years of experience as a network engineer and network administrator at DCUK, the Ústí Region Data Center. I make sure the network runs and that operations have an overview of every device, rack and connection.", "w.p2": "I spend my free time on cybersecurity too: I hold the CompTIA Security+ certification and Cisco networking certifications, I am building a homelab and I do some bug hunting. With my team I placed third at the UJEP Hackathon 2025, and now I lead the team building the NetLab network simulator.", "w.p3": "And because I like passing on what I know, I have been leading technical clubs for kids at DDM Ústí nad Labem for three years.", "w.focus": "networks, hardening, blue team", "w.off": "homelab, 3D printing, hardware", "l.t": "/var/log/career.log", "l.s": "tail -f — newest entries first", "l.e1y": "2 YEARS EXP.", "l.e1h": "Network Engineer &amp; Administrator", "l.dcuk": "DCUK – Ústí Region Data Center", "l.e1a": "Managing and configuring network devices: routers, switches, firewalls.", "l.e1b": "Designing, maintaining and expanding the network, including VLANs and segmentation.", "l.e1c": "Troubleshooting outages and incidents, monitoring network operations.", "l.e2u": "UPTIME ~3 YEARS", "l.e2h": "Network Infrastructure &amp; Documentation", "l.e2a": "Managing and documenting network infrastructure: racks, topology and device cabling.", "l.e2b": "Migrating the inventory between systems and preparing a multi-organization setup.", "l.e2c": "Extending tools with plugins and topology views so operations have an overview of every device.", "l.e3y": "3 YEARS EXP.", "l.e3r": "INSTRUCTOR", "l.e3h": "Technical Club Leader", "l.e3o": "DDM Ústí nad Labem (youth centre)", "l.e3a": "Preparing and leading technical clubs for children and teenagers.", "l.e3b": "Explaining technical topics so that everyone understands them, and keeping the group engaged.", "l.e4r": "INTERNSHIP", "l.e4h": "Vocational Practice Teacher", "l.e4o": "School internship", "l.e4a": "Leading a group of students through a project from brief to result.", "l.e5r": "3RD YEAR", "l.e5h": "IT, Faculty of Science", "l.e5o": "Jan Evangelista Purkyně University in Ústí nad Labem", "l.c1": "international cybersecurity certification", "l.c2": "computer networking certifications", "l.c3": "team competition", "l.c3b": "3RD PLACE", "l.c4": "leading the development team", "s.s": "the processes I run most often", "s.leg": "<span><span class=\"st run\">RUNNING</span> = I use it regularly</span><span><span class=\"st learn\">LEARNING</span> = actively improving</span>", "p.t": "Case files — projects", "p.s": "ls -la ~/projects", "p.1": "A team project I lead. A web-based computer network simulation written in Go, where you can safely experiment with how a network is wired and how it behaves. The architecture is ready to be connected later to a cyber range running on Proxmox.", "p.1c": "Network simulation", "p.1d": "Proxmox (planned)", "p.2": "A home lab on a SOYO M2 Air mini PC (Intel N4000, 6 GB RAM). The place where I try out Linux, self-hosting and service hardening before deploying anything for real. Small machine, big plans.", "p.3": "A cyberpunk case for the Pimoroni Tufty 2350 that I designed for the Printables × Pimoroni Badgeware contest. A custom, print-ready 3D model that turns a small board into a pocket cyberdeck.", "p.3c": "3D modelling", "p.3d": "3D printing", "p.3r": "ROLE: <b>AUTHOR</b>", "p.4": "Teamwork under time pressure: from an idea to a working solution in a few hours. We took third place and a lot of experience in getting things done quickly and practically.", "p.4c": "Teamwork", "p.4d": "Rapid prototyping", "p.4r": "RESULT: <b>3RD PLACE</b>", "t.t": "Live terminal", "t.s": "try it — type “help”", "t.atk": "Simulate attack", "t.note": "Simulation. IP addresses are from the RFC 5737 documentation ranges.", "o.t": "Open ports — what I bring", "o.s": "areas I can bring to your team", "o.th": "VERSION / DESCRIPTION", "o.n1": "networking", "o.d1": "Routers, switches, VLANs and segmentation, firewalls, VPN and Wi-Fi. Two years of experience as a network engineer and administrator.", "o.n2": "security", "o.d2": "Hardening, access management and two-factor authentication, e-mail protection (SPF, DKIM, DMARC). CompTIA Security+ certified.", "o.n3": "sysadmin", "o.d3": "Linux servers, updates, users and permissions, virtualization in my homelab.", "o.n4": "inventory-and-docs", "o.d4": "An overview of devices, racks and topology, so the team always knows what runs where and where each cable goes.", "o.n5": "backups", "o.d5": "Backups and regular restore tests, because a backup nobody has tried to restore is not a backup.", "o.n6": "mentoring-and-leading", "o.d6": "Three years of leading technical clubs and leading the NetLab team. I can explain things and pass them on.", "o.done": "Service detection performed.<br>Nmap done: 1 host up — Ústí nad Labem, <b>open to new job opportunities</b>.", "c.s": "get in touch — I reply by the next working day", "c.tel": "PHONE", "c.loc": "LOCATION", "c.st": "● open to new opportunities", "c.fn": "Name", "c.ft": "Topic", "c.fm": "Message", "c.fc": "I agree to the processing of my data for the purpose of replying to this message.", "c.o1": "Job offer", "c.o2": "Part-time job / internship", "c.o3": "Project collaboration", "c.o4": "Something else", "c.ph": "> tell me what it’s about…", "c.send": "./send --now", "a.menu": "Open menu", "a.tin": "Terminal command", "a.top": "Back to top", "a.soc": "Demo security dashboard with simulated data"}, "de": {"n2": "<i>02</i>karriere.log", "n4": "<i>04</i>projekte", "n5": "<i>05</i>terminal", "n6": "<i>06</i>bereiche", "n7": "<i>07</i>kontakt", "h.lead": "Ich baue und sichere Netzwerke, betreue Server und suche Schwachstellen, bevor jemand anderes sie findet. Blue Team aus Überzeugung, Homelab bei Nacht.", "h.f1": "<b>2 Jahre</b> Netzwerkingenieur &amp; -administrator", "h.f3": "<b>Cisco</b>-Zertifikate", "h.f4": "<b>3 Jahre</b> Leitung von Technikkursen", "h.b1": "./projekte.sh", "h.b2": "cat karriere.log", "h.hint": "SIMULIERTE DATEN · SCROLL DOWN TO <b>ESCALATE PRIVILEGES</b> ↓", "w.q": "Mich reizt es zu verstehen, wie Dinge von innen funktionieren: wohin jedes Kabel führt, was auf welchem Port läuft und wo man hineinkommen könnte.", "w.p1": "Ich studiere IT an der Naturwissenschaftlichen Fakultät der Jan-Evangelista-Purkyně-Universität in Ústí nad Labem und habe zwei Jahre Berufserfahrung als Netzwerkingenieur und Netzwerkadministrator im Rechenzentrum der Region Ústí (DCUK). Ich sorge dafür, dass das Netzwerk läuft und der Betrieb den Überblick über jedes Gerät, jedes Rack und jede Verbindung behält.", "w.p2": "Auch in meiner Freizeit beschäftige ich mich mit Cybersicherheit: Ich habe die Zertifizierung CompTIA Security+ und Netzwerkzertifikate von Cisco, baue mir ein Homelab auf und mache Bug Hunting. Mit meinem Team habe ich beim UJEP-Hackathon 2025 den dritten Platz belegt, und jetzt leite ich das Team, das den Netzwerksimulator NetLab entwickelt.", "w.p3": "Und weil ich mein Wissen gern weitergebe, leite ich seit drei Jahren Technikkurse für Kinder im DDM Ústí nad Labem.", "w.focus": "Netzwerke, Hardening, Blue Team", "w.off": "Homelab, 3D-Druck, Hardware", "l.t": "/var/log/karriere.log", "l.s": "tail -f — neueste Einträge oben", "l.e1y": "2 JAHRE ERFAHRUNG", "l.e1h": "Netzwerkingenieur &amp; Netzwerkadministrator", "l.dcuk": "DCUK – Rechenzentrum der Region Ústí", "l.e1a": "Verwaltung und Konfiguration von Netzwerkgeräten: Router, Switches, Firewalls.", "l.e1b": "Planung, Wartung und Ausbau des Netzwerks, einschließlich VLANs und Segmentierung.", "l.e1c": "Behebung von Ausfällen und Störungen, Überwachung des Netzwerkbetriebs.", "l.e2u": "UPTIME ~3 JAHRE", "l.e2h": "Netzwerkinfrastruktur &amp; Dokumentation", "l.e2a": "Verwaltung und Dokumentation der Netzwerkinfrastruktur: Racks, Topologie und Verkabelung der Geräte.", "l.e2b": "Migration des Inventars zwischen Systemen und Vorbereitung einer Umgebung für mehrere Organisationen.", "l.e2c": "Erweiterung der Tools um Plugins und Topologieansichten, damit der Betrieb jedes Gerät im Blick hat.", "l.e3y": "3 JAHRE ERFAHRUNG", "l.e3r": "KURSLEITER", "l.e3h": "Leiter technischer Kurse", "l.e3o": "DDM Ústí nad Labem (Kinder- und Jugendzentrum)", "l.e3a": "Vorbereitung und Leitung technischer Kurse für Kinder und Jugendliche.", "l.e3b": "Technische Themen so erklären, dass jeder sie versteht, und die Gruppe bei der Sache halten.", "l.e4r": "PRAKTIKUM", "l.e4h": "Lehrer für Fachpraxis", "l.e4o": "Schulpraktikum", "l.e4a": "Leitung einer Gruppe von Lernenden bei einem Projekt, von der Aufgabenstellung bis zum Ergebnis.", "l.e5r": "3. STUDIENJAHR", "l.e5h": "IT, Naturwissenschaftliche Fakultät", "l.e5o": "Jan-Evangelista-Purkyně-Universität in Ústí nad Labem", "l.c1": "internationale Zertifizierung für Cybersicherheit", "l.c2": "Zertifizierungen im Bereich Computernetzwerke", "l.c3": "Teamwettbewerb", "l.c3b": "3. PLATZ", "l.c4": "Leitung des Entwicklungsteams", "s.s": "die Prozesse, die bei mir am häufigsten laufen", "s.leg": "<span><span class=\"st run\">RUNNING</span> = nutze ich regelmäßig</span><span><span class=\"st learn\">LEARNING</span> = verbessere ich aktiv</span>", "p.t": "Case files — Projekte", "p.s": "ls -la ~/projekte", "p.1": "Ein Teamprojekt, das ich leite. Eine webbasierte Simulation eines Computernetzwerks, geschrieben in Go, in der man gefahrlos ausprobieren kann, wie ein Netzwerk verkabelt ist und wie es sich verhält. Die Architektur ist darauf vorbereitet, später an eine Cyber Range auf Basis von Proxmox angebunden zu werden.", "p.1c": "Netzwerksimulation", "p.1d": "Proxmox (geplant)", "p.2": "Ein Homelab auf einem Mini-PC SOYO M2 Air (Intel N4000, 6 GB RAM). Hier teste ich Linux, Self-Hosting und die Absicherung von Diensten, bevor ich sie produktiv einsetze. Kleine Maschine, große Pläne.", "p.3": "Ein Cyberpunk-Gehäuse für den Pimoroni Tufty 2350, das ich für den Wettbewerb Printables × Pimoroni Badgeware entworfen habe. Ein eigenes, druckfertiges 3D-Modell, das aus einer kleinen Platine ein Cyberdeck für die Hosentasche macht.", "p.3c": "3D-Modellierung", "p.3d": "3D-Druck", "p.3r": "ROLLE: <b>AUTOR</b>", "p.4": "Teamarbeit unter Zeitdruck: von der Idee zur funktionierenden Lösung in wenigen Stunden. Wir haben den dritten Platz belegt und viel Erfahrung darin gesammelt, Dinge schnell und pragmatisch fertigzustellen.", "p.4c": "Teamarbeit", "p.4d": "Rapid Prototyping", "p.4r": "ERGEBNIS: <b>3. PLATZ</b>", "t.t": "Live-Terminal", "t.s": "Probieren Sie es aus — tippen Sie „help“", "t.atk": "Angriff simulieren", "t.note": "Simulation. Die IP-Adressen stammen aus den Dokumentationsbereichen nach RFC 5737.", "o.t": "Open ports — was ich mitbringe", "o.s": "Bereiche, die ich in Ihr Team einbringen kann", "o.th": "VERSION / BESCHREIBUNG", "o.n1": "netzwerke", "o.d1": "Router, Switches, VLANs und Segmentierung, Firewalls, VPN und WLAN. Zwei Jahre Erfahrung als Netzwerkingenieur und -administrator.", "o.n2": "sicherheit", "o.d2": "Hardening, Zugriffsverwaltung und Zwei-Faktor-Authentifizierung, E-Mail-Schutz (SPF, DKIM, DMARC). Zertifiziert nach CompTIA Security+.", "o.n3": "systemadministration", "o.d3": "Linux-Server, Updates, Benutzer und Berechtigungen, Virtualisierung im Homelab.", "o.n4": "inventar-und-doku", "o.d4": "Überblick über Geräte, Racks und Topologie, damit das Team immer weiß, was wo läuft und wohin welches Kabel führt.", "o.n5": "backups", "o.d5": "Backups und regelmäßige Wiederherstellungstests, denn ein Backup, das nie wiederhergestellt wurde, ist kein Backup.", "o.n6": "führung-und-wissenstransfer", "o.d6": "Drei Jahre Leitung technischer Kurse und Leitung des NetLab-Teams. Ich kann Dinge erklären und Wissen weitergeben.", "o.done": "Service detection performed.<br>Nmap done: 1 host up — Ústí nad Labem, <b>offen für neue berufliche Möglichkeiten</b>.", "c.s": "Schreiben Sie mir — ich antworte spätestens am nächsten Werktag", "c.tel": "TELEFON", "c.loc": "STANDORT", "c.st": "● offen für neue Möglichkeiten", "c.fn": "Name", "c.ft": "Thema", "c.fm": "Nachricht", "c.fc": "Ich stimme der Verarbeitung meiner Daten zur Beantwortung dieser Nachricht zu.", "c.o1": "Stellenangebot", "c.o2": "Nebenjob / Praktikum", "c.o3": "Projektzusammenarbeit", "c.o4": "Etwas anderes", "c.ph": "> Worum geht es?", "c.send": "./senden --now", "a.menu": "Menü öffnen", "a.tin": "Terminal-Befehl", "a.top": "Nach oben", "a.soc": "Demo-Sicherheitsdashboard mit simulierten Daten"}};
+  const tEls = [...document.querySelectorAll('[data-i18n]')];
+  const pEls = [...document.querySelectorAll('[data-i18n-ph]')];
+  const aEls = [...document.querySelectorAll('[data-i18n-aria]')];
+  tEls.forEach(el => el._cs = el.innerHTML);
+  pEls.forEach(el => el._cs = el.placeholder);
+  aEls.forEach(el => el._cs = el.getAttribute('aria-label'));
+  const setLang = l => {
+    lang = l;
+    const d = I18N[l] || {};
+    const pick = (el, k) => (l === 'cs' ? el._cs : (d[k] ?? el._cs));
+    tEls.forEach(el => { el.innerHTML = pick(el, el.dataset.i18n); });
+    pEls.forEach(el => { el.placeholder = pick(el, el.dataset.i18nPh); });
+    aEls.forEach(el => { el.setAttribute('aria-label', pick(el, el.dataset.i18nAria)); });
+    document.documentElement.lang = l;
+    document.querySelectorAll('#lang button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+    try { localStorage.setItem('lang', l); } catch (e) {}
+    if (skillsShown) renderSkills(curF);
+    resetTerm();
+  };
+  $('#lang').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.l !== lang) setLang(b.dataset.l); });
+  setLang(lang);
+})();
+</script>
+</body>
+</html>
